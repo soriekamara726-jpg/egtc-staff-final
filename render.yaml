@@ -1,0 +1,39 @@
+# Render deployment configuration
+services:
+  - type: web
+    name: egts-staff-backend
+    runtime: node
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        fromSecret: DB_HOST
+      - key: DB_USER
+        fromSecret: DB_USER
+      - key: DB_PASSWORD
+        fromSecret: DB_PASSWORD
+      - key: DB_NAME
+        value: egtc_medstaff
+      - key: DB_PORT
+        value: "3306"
+      - key: SMTP_HOST
+        fromSecret: SMTP_HOST
+      - key: SMTP_PORT
+        fromSecret: SMTP_PORT
+      - key: SMTP_USER
+        fromSecret: SMTP_USER
+      - key: SMTP_PASS
+        fromSecret: SMTP_PASS
+      - key: EMAIL_FROM
+        fromSecret: EMAIL_FROM
+      - key: JWT_SECRET
+        fromSecret: JWT_SECRET
+
+databases:
+  - name: egtc-medstaff-db
+    databaseName: egtc_medstaff
+    ipAllowList: []
